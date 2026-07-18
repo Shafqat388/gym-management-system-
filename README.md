@@ -1,20 +1,27 @@
-# Gym Management System (MERN Stack)
+# GymAdmin — Gym Management System
 
-A complete gym management system built with MongoDB, Express, React (Vite) and Node.js.
+A full-stack gym management app: members, plans, payments, attendance, and a live dashboard — built on the MERN stack with a Tailwind CSS interface.
+
+![Node](https://img.shields.io/badge/Node-18%2B-339933?logo=node.js&logoColor=white)
+![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-5-646CFF?logo=vite&logoColor=white)
+![Tailwind](https://img.shields.io/badge/Tailwind-3-06B6D4?logo=tailwindcss&logoColor=white)
+![MongoDB](https://img.shields.io/badge/MongoDB-8-47A248?logo=mongodb&logoColor=white)
+![License](https://img.shields.io/badge/license-MIT-lightgrey)
 
 ## Features
 
 - JWT authentication (admin/staff roles)
-- Member management (add/edit/delete/search, membership status)
-- Membership plans (create/edit/delete, pricing, duration, features)
-- Payments (record payments, methods, status, next due date)
-- Attendance (check-in / check-out per day)
-- Dashboard with live stats (total & active members, monthly revenue, today's check-ins, memberships expiring within 7 days)
+- Member management — add, edit, delete, search, membership status
+- Membership plans — pricing, duration, feature lists
+- Payments — methods, status, next due date
+- Attendance — daily check-in / check-out
+- Dashboard with live stats: total & active members, 6-month revenue trend chart, member-status breakdown, today's check-ins, and memberships expiring within 7 days
 
 ## Tech Stack
 
 - **Backend:** Node.js, Express, MongoDB, Mongoose, JWT, bcryptjs
-- **Frontend:** React 18, Vite, React Router, Axios, Bootstrap 5 (via CDN)
+- **Frontend:** React 18, Vite, React Router, Axios, **Tailwind CSS**, **Recharts** (charts), **Lucide** (icons)
 
 ## Folder Structure
 
@@ -35,6 +42,7 @@ gym-management-system/
     │   ├── context/
     │   ├── pages/
     │   └── styles/
+    ├── tailwind.config.js
     └── index.html
 ```
 
@@ -110,6 +118,8 @@ cd frontend
 npm install
 ```
 
+This installs React, Tailwind CSS, Recharts, and the rest of the UI dependencies — no extra setup needed, Tailwind is already configured (`tailwind.config.js`, `postcss.config.js`).
+
 Create the frontend environment file:
 ```bash
 copy .env.example .env      # Windows
@@ -134,7 +144,7 @@ Open http://localhost:5173 in your browser.
 2. You'll be logged in automatically and land on the Dashboard.
 3. Go to **Membership Plans** first and create at least one plan (e.g. "Monthly Basic", Rs. 3000, 1 month).
 4. Go to **Members** → **Add Member** and assign that plan to a member.
-5. Go to **Payments** to record a payment for that member.
+5. Go to **Payments** to record a payment for that member — this feeds the dashboard's revenue chart.
 6. Go to **Attendance** to check members in/out for the day.
 
 ---
@@ -147,6 +157,7 @@ Open http://localhost:5173 in your browser.
 | Frontend shows network/CORS errors | Make sure the backend terminal is still running on port 5000, and that `backend/.env` `CLIENT_URL` matches `http://localhost:5173`. |
 | `Cannot find module` errors | Run `npm install` again inside the folder where the error occurs (`backend` or `frontend`). |
 | Port already in use | Change `PORT` in `backend/.env` (backend) or stop whatever else is using port 5173/5000. |
+| Styles look broken / no Tailwind classes applied | Run `npm install` in `frontend` again to make sure `tailwindcss`, `postcss`, and `autoprefixer` were installed, then restart `npm run dev`. |
 
 ---
 
@@ -157,7 +168,7 @@ Frontend:
 cd frontend
 npm run build
 ```
-This creates a `dist/` folder you can deploy to any static host (Netlify, Vercel, etc.).
+This creates a `dist/` folder (with Tailwind's CSS purged and minified) you can deploy to any static host (Netlify, Vercel, etc.).
 
 Backend can be deployed to any Node host (Render, Railway, Heroku, a VPS, etc.) — just set the environment variables from `.env` there.
 
